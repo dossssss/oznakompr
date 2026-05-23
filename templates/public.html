@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ meeting.title }}
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <img src="{{ url_for('static', filename='uploads/' + meeting.img) }}" 
+             class="card-img-top" 
+             alt="{{ meeting.title }}"
+             style="height: 300px; object-fit: cover;">
+        <div class="card-body">
+            <h1>{{ meeting.title }}</h1>
+            <p>{{ meeting.description }}</p>
+            <p><strong> Дата:</strong> {{ meeting.date }}</p>
+            <p><strong> Место:</strong> {{ meeting.place }}</p>
+            <p><strong> Участников:</strong> {{ meeting.number }}</p>
+            
+            <a href="/" class="btn btn-primary">На главную</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}
+Главная страница
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h1 class="mb-4">Мои мероприятия</h1>
+
+    {% if meetings %}
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+            {% for meeting in meetings %}
+            <div class="col">
+                <div class="card shadow-sm h-100">
+                    <!-- Картинка с проверкой: если нет картинки, показываем default.jpg -->
+                    <img src="{{ url_for('static', filename='img/' + meeting.img) }}" 
+                         class="card-img-top" 
+                         alt="{{ meeting.title }}"
+                         style="height: 200px; object-fit: cover;"
+                         onerror="this.src='{{ url_for('static', filename='img/default.jpg') }}'">
+                    
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title mb-0">{{ meeting.title }}</h5>
+                            {% if meeting.is_public %}
+                                <span class="badge bg-success"> Открытое</span>
+                            {% else %}
+                                <span class="badge bg-secondary"> Личное</span>
+                            {% endif %}
+                        </div>
+                        
+                        <p class="card-text">{{ meeting.description }}</p>
+                        
+                        <div class="mt-3">
+                            <p class="mb-1"><strong> Дата:</strong> {{ meeting.date }}</p>
+                            <p class="mb-1"><strong> Место:</strong> {{ meeting.place }}</p>
+                            <p class="mb-3"><strong> Участников:</strong> {{ meeting.number }}</p>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div class="btn-group">
+                                <a href="/edit/{{ meeting.id }}" class="btn btn-sm btn-outline-primary">Редактировать</a>
+                                <form method="POST" action="/delete/{{ meeting.id }}" style="display: inline;">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Точно удалить?')">Удалить</button>
+                                </form>
+                            </div>
+                            <small class="text-muted">{{ meeting.date.split('-')[0] }} г.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info" role="alert">
+            У вас пока нет запланированных мероприятий. 
+            <a href="/create" class="alert-link">Создать мероприятие</a>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

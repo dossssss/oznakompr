@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}
+Запланировать мероприятие
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">Планирование мероприятия</h1>
+    
+    
+    <form method="POST" action="/create" enctype="multipart/form-data">
+        
+        <div class="mb-3">
+            <input type="text" name="title" placeholder="Введите заголовок" class="form-control" required>
+        </div>
+        
+        <div class="mb-3">
+            <input type="text" name="description" placeholder="Введите описание" class="form-control">
+        </div>
+        
+        <div class="mb-3">
+            <input type="text" name="date" placeholder="Дата" class="form-control" required>
+        </div>
+        
+        <div class="mb-3">
+            <input type="text" name="place" placeholder="Место" class="form-control" required>
+        </div>
+        
+        <div class="mb-3">
+            <input type="number" name="number" placeholder="Количество участников" class="form-control">
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Изображение (необязательно)</label>
+            <input type="file" name="img" class="form-control" accept="img/*">
+        </div>
+        
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" name="is_public" id="is_public">
+            <label class="form-check-label" for="is_public">
+                Опубликовать
+            </label>
+            <small class="form-text text-muted d-block">
+                Мероприятие появится на странице «Все мероприятия»
+            </small>
+        </div>
+        
+        <button type="submit" class="btn btn-success">Запланировать</button>
+        <a href="/" class="btn btn-secondary">Отмена</a>
+        
+    </form>  
+</div>
+{% endblock %}

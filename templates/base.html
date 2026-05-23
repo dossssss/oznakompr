@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ url_for("static", filename="css/main.css") }}">
+    <title>{% block title %}{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    * {
+        font-family: 'Comfortaa', cursive;
+    }
+    
+    .btn-pink {
+        background-color: #ffb6c1;
+        color: white;
+        border: none;
+    }
+    .btn-pink:hover {
+        background-color: #ff8c9e;
+    }
+    
+    .btn-mint {
+        background-color: #98fb98;
+        color: #333;
+        border: none;
+    }
+    .btn-mint:hover {
+        background-color: #6fbf6f;
+    }
+    
+    .btn-lavender {
+        background-color: #e6e6fa;
+        color: #4a4a6a;
+        border: none;
+    }
+    .btn-lavender:hover {
+        background-color: #d4d4f7;
+    }
+   
+    h1, h2, h3 {
+        color: #d48b7a;
+        font-weight: 600;
+    }
+    
+    .card {
+        border-radius: 20px;
+        border: none;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+    }
+    
+    a {
+        color: #d48b7a;
+        text-decoration: none;
+    }
+    a:hover {
+        color: #b56652;
+    }
+</style>
+</head>
+<body>
+    <div class="page">
+        <header class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3 mb-4 border-bottom"> 
+            <div class="col-md-3 mb-2 mb-md-0"> 
+                <a href="/" class="d-inline-flex link-body-emphasis text-decoration-none"> 
+                    <img class="headimg" src="{{ url_for('static', filename='img/piz.png') }}" alt="piz">
+                </a> 
+            </div> 
+            <ul class="nav col-12 col-md-auto mb-2 justify-content-center mb-md-0"> 
+                <li>
+                    <a href="{{ url_for('glav') }}" class="nav-link px-2 link-secondary">
+                        Домой
+                    </a>
+                </li> 
+                <li>
+                <a href="{{ url_for('explore') }}" class="nav-link px-2"> Все мероприятия</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('create') }}" class="nav-link px-2">
+                        Запланировать мероприятие
+                    </a>
+                </li> 
+                <li>
+                    <a href="{{ url_for('about') }}" class="nav-link px-2">
+                        О нас
+                    </a>
+                </li> 
+            </ul> 
+            <div class="col-md-3 text-end">
+    {% if user %}
+        <a href="/logout" class="btn btn-outline-danger">Выйти</a>
+    {% else %}
+        <a href="/login" class="btn btn-outline-primary me-2">Войти</a>
+        <a href="/register" class="btn btn-primary">Зарегистрироваться</a>
+    {% endif %}
+</div>
+        </header>
+        <div class="content">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</body>
+</html>

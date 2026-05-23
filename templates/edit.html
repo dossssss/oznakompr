@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}
+Редактировать мероприятие
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>Редактирование мероприятия</h1>
+    
+    <form method="POST" class="mt-4">
+        <div class="form-check mb-3">
+    <input class="form-check-input" type="checkbox" name="is_public" id="is_public" {% if meeting.is_public %}checked{% endif %}>
+    <label class="form-check-label" for="is_public">
+        Опубликовать 
+    </label>
+    <small class="form-text text-muted d-block">
+        Мероприятие появится на странице «Все мероприятия»
+    </small>
+</div>
+        <div class="mb-3">
+            <label for="title" class="form-label">Название</label>
+            <input type="text" name="title" id="title" class="form-control" value="{{ meeting.title }}" required>
+        </div>
+        
+        <div class="mb-3">
+            <label for="description" class="form-label">Описание</label>
+            <textarea name="description" id="description" class="form-control" rows="3">{{ meeting.description }}</textarea>
+        </div>
+        
+        <div class="mb-3">
+            <label for="date" class="form-label">Дата</label>
+            <input type="text" name="date" id="date" class="form-control" value="{{ meeting.date }}" required>
+        </div>
+        
+        <div class="mb-3">
+            <label for="place" class="form-label">Место</label>
+            <input type="text" name="place" id="place" class="form-control" value="{{ meeting.place }}" required>
+        </div>
+        
+        <div class="mb-3">
+            <label for="number" class="form-label">Количество участников мероприятия</label>
+            <input type="number" name="number" id="number" class="form-control" value="{{ meeting.number }}">
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+        <a href="/" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+{% endblock %}

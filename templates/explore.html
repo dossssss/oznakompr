@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}
+Все открытые мероприятия
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h1 class="mb-4"> Все открытые мероприятия</h1>
+    <p class="text-muted mb-4">Здесь собраны мероприятия, которые организаторы сделали доступными для всех.</p>
+
+    {% if meetings %}
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+            {% for meeting in meetings %}
+            <div class="col">
+                <div class="card shadow-sm h-100">
+                    <!-- Красивый цветной блок вместо картинки -->
+                    <div style="height: 160px; background: linear-gradient(135deg, #eac966 0%, #ddbbff 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 48px;">
+                        
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title mb-0">{{ meeting.title }}</h5>
+                            <span class="badge bg-success"> Открытое</span>
+                        </div>
+                        
+                        <p class="card-text">{{ meeting.description[:100] }}{% if meeting.description|length > 100 %}...{% endif %}</p>
+                        
+                        <div class="mt-3">
+                            <p class="mb-1"><strong> Дата:</strong> {{ meeting.date }}</p>
+                            <p class="mb-1"><strong> Место:</strong> {{ meeting.place }}</p>
+                            <p class="mb-3"><strong> Участников:</strong> {{ meeting.number }}</p>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <a href="/event/{{ meeting.id }}" class="btn btn-sm btn-outline-primary">Подробнее</a>
+                        </div>
+                    </div>
+                    
+                    <div class="card-footer text-muted">
+                        <small> Организатор: {{ meeting.author.username if meeting.author else 'Неизвестен' }}</small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info" role="alert">
+            Пока нет открытых мероприятий. 
+            {% if current_user.is_authenticated %}
+                <a href="/create" class="alert-link">Создайте мероприятие</a> 
+            {% else %}
+                <a href="/login" class="alert-link">Войдите</a>, чтобы создать мероприятие.
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

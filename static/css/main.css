@@ -1,0 +1,69 @@
+/* Основной фон */
+body {
+    background-color: #fdf5f0;
+    font-family: 'Comfortaa', cursive;
+}
+
+/* Шапка */
+header {
+    position: sticky;
+    top: 0;
+    padding: 10px;
+    z-index: 1000;
+    background-color: #fff8f3;
+    box-shadow: 0 4px 15px rgba(190, 153, 128, 0.2);
+}
+
+/* Логотип */
+.heading {
+    height: 64px;
+    width: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Кнопки */
+.btn-outline-primary {
+    border-color: #d48b7a;
+    color: #d48b7a;
+}
+.btn-outline-primary:hover {
+    background-color: #d48b7a;
+    border-color: #d48b7a;
+    color: white;
+}
+
+.btn-primary {
+    background-color: #d48b7a;
+    border-color: #d48b7a;
+}
+.btn-primary:hover {
+    background-color: #b56652;
+    border-color: #b56652;
+}
+
+/* Карточки */
+.card {
+    border-radius: 20px;
+    border: none;
+    transition: transform 0.2s;
+}
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-title {
+    color: #d48b7a;
+    font-weight: 600;
+}
+
+/* Кнопка удаления */
+.btn-outline-danger {
+    border-color: #ffb6c1;
+    color: #ffb6c1;
+}
+.btn-outline-danger:hover {
+    background-color: #ffb6c1;
+    border-color: #ffb6c1;
+    color: white;
+}
